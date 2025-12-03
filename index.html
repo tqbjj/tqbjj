@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academia TQ-BJJ - Jiu-Jitsu para crianças, jovens e adultos em Cabo Frio. Professor Thiago Quintanilha, Faixa Preta 3º Grau.">
+    <title>TQ-BJJ - Thiago Quintanilha Brazilian Jiu-Jitsu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-dark: #0a0a0a;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --text-light: #d0d0d0;
+            --accent-red: #ff6347;
+            --accent-red-dark: #cc4f38;
+            --border-color: #404040;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent-red);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero .accent {
+            color: var(--accent-red);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+        }
+
+        .bg-dark {
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            color: var(--accent-red);
+            margin-bottom: 50px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-top: -30px;
+            margin-bottom: 50px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            color: var(--accent-red);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            padding: 10px 0;
+            color: var(--text-light);
+        }
+
+        .card li::before {
+            content: "✓ ";
+            color: var(--accent-red);
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-red);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -48px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            border: 3px solid var(--bg-primary);
+        }
+
+        .timeline-item h4 {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Schedule Cards */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, rgba(255, 99, 71, 0.15) 0%, var(--bg-secondary) 100%);
+            border: 2px solid rgba(255, 99, 71, 0.3);
+            padding: 25px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .schedule-card h4 {
+            font-size: 20px;
+            color: #ff8888;
+        }
+
+        .age-badge {
+            background: var(--accent-red);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .schedule-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .schedule-info {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            color: var(--text-light);
+        }
+
+        .schedule-info::before {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* E-book */
+        .ebook-container {
+            background: linear-gradient(135deg, rgba(255, 99, 71, 0.1) 0%, var(--bg-secondary) 100%);
+            border: 2px solid rgba(255, 99, 71, 0.3);
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .ebook-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ebook-header h3 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .ebook-header p {
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        .ebook-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .ebook-content.active {
+            max-height: 10000px;
+        }
+
+        .ebook-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .ebook-section h4 {
+            color: #ff8888;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .ebook-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .ebook-section strong {
+            color: #ff8888;
+        }
+
+        .case-study {
+            padding: 20px;
+            border-left: 4px solid;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        .case-study.green {
+            background: rgba(40, 167, 69, 0.1);
+            border-color: #28a745;
+        }
+
+        .case-study.blue {
+            background: rgba(0, 123, 255, 0.1);
+            border-color: #007bff;
+        }
+
+        .case-study.purple {
+            background: rgba(108, 117, 125, 0.1);
+            border-color: #6c757d;
+        }
+
+        .case-study strong {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            background: var(--bg-dark);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info .icon {
+            font-size: 28px;
+            margin-right: 20px;
+        }
+
+        .contact-info h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p {
+            color: var(--text-gray);
+        }
+
+        .map-container {
+            background: var(--bg-dark);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--text-gray);
+        }
+
+        .map-placeholder svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                padding: 20px;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .ebook-container {
+                padding: 25px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            nav, .whatsapp-float, .btn, footer {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .ebook-content {
+                max-height: none !important;
+            }
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 20px;
+        }
+
+        .mb-4 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5522997469193?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Jiu-Jitsu"
+       target="_blank"
+       class="whatsapp-float"
+       title="Fale conosco no WhatsApp">
+        💬
+    </a>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">TQ-BJJ</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#professor">Professor</a></li>
+                <li><a href="#horarios">Horários</a></li>
+                <li><a href="#ebook">E-book</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transforme Sua Vida com <span class="accent">Jiu-Jitsu</span></h1>
+            <p style="font-size: 24px; color: var(--text-light);">Academia TQ-BJJ - Crianças, Jovens e Adultos</p>
+            <p>Professor Thiago Quintanilha - Faixa Preta 3º Grau<br>
+            Mais de 10 anos formando campeões e transformando vidas</p>
+
+            <div class="btn-group">
+                <a href="#horarios" class="btn btn-primary">📅 Ver Horários</a>
+                <a href="https://wa.me/5522997469193?text=Olá!%20Quero%20agendar%20minha%20aula%20experimental!"
+                   target="_blank" class="btn btn-secondary">🥋 Aula Experimental Grátis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="bg-dark">
+        <div class="container">
+            <h2 class="section-title">Sobre a TQ-BJJ</h2>
+
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 18px; color: var(--text-light); margin-bottom: 20px;">
+                        A <strong style="color: var(--accent-red);">TQ-BJJ</strong> é especializada no ensino de Jiu-Jitsu para crianças, jovens e adultos, com foco em <strong>técnica, disciplina e respeito</strong>.
+                    </p>
+                    <p style="font-size: 18px; color: var(--text-light); margin-bottom: 20px;">
+                        Nosso objetivo é proporcionar um ambiente seguro e acolhedor, onde cada aluno possa crescer fisicamente e mentalmente, tanto no esporte quanto na vida.
+                    </p>
+                    <p style="font-size: 18px; color: var(--text-light);">
+                        Com <strong>10 anos de experiência</strong> formando atletas e desenvolvendo pessoas, a TQ-BJJ se destaca pela metodologia diferenciada que integra técnicas terapêuticas ao ensino tradicional do Jiu-Jitsu.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Diferenciais da TQ-BJJ</h3>
+                    <ul>
+                        <li>Professor Faixa Preta 3º Grau com certificação em Primeiros Socorros</li>
+                        <li>Metodologia integrando Terapia ABA e Terapias Convencionais</li>
+                        <li>Federado nas principais federações (CBJJ, IBJJF, FJJDRio, FJJ-Rio, CBJJO, CB-JJP)</li>
+                        <li>Acompanhamento personalizado de cada aluno</li>
+                        <li>Ambiente seguro e acolhedor para todas as idades</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professor -->
+    <section id="professor">
+        <div class="container">
+            <h2 class="section-title">Professor Thiago Quintanilha</h2>
+            <p class="section-subtitle">Faixa Preta 3º Grau - Brazilian Jiu-Jitsu</p>
+
+            <div class="card" style="margin-bottom: 40px;">
+                <h3>Trajetória no Jiu-Jitsu</h3>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>🥋 Início com Professor Gesser (Búzios)</h4>
+                        <p>Minha trajetória começou com o Professor Gesser, em Búzios, que foi a minha base inicial no jiu-jitsu. Com ele aprendi os primeiros fundamentos, o respeito pela arte e a paixão que carrego até hoje.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🥋 Formação com Mestre Beto Kabelinho (até Faixa Marrom)</h4>
+                        <p>Após algum tempo, me mudei para um bairro a cerca de 20 km e fui recebido pelo Mestre Beto Kabelinho, que teve um papel fundamental na consolidação do meu jiu-jitsu. Fiquei com ele até a faixa marrom. Ele foi quem me deu a continuidade e aprofundamento técnico da base que comecei com o Professor Gesser.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🥋 Faixa Preta com Professor Santiago Cimento</h4>
+                        <p>Por motivos profissionais, o Mestre Beto precisou se afastar, e os alunos foram direcionados ao Professor Santiago Cimento. Foi com ele que finalizei minha formação como aluno e conquistei a faixa preta, dando início à minha atuação como professor e formador de atletas.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🏆 Fundação da TQ-BJJ (10 anos atuando)</h4>
+                        <p>Hoje, sou fundador da <strong style="color: var(--accent-red);">TQ-BJJ</strong>, minha própria academia, onde atuo há 10 anos ensinando crianças, jovens e adultos com dedicação total.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📚 Especialização em Terapia ABA e Terapias Convencionais</h4>
+                        <p>Em minha jornada como educador, percebi que muitos alunos, além da parte técnica, enfrentam desafios emocionais e comportamentais que interferem diretamente no aprendizado. Por isso, mergulhei nos estudos em <strong>Terapia ABA</strong> e <strong>Terapias Convencionais</strong>, buscando unir meu conhecimento no jiu-jitsu com ferramentas terapêuticas que ajudem a criar um ambiente de aprendizado mais eficiente, humano e transformador.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="border: 2px solid var(--accent-red);">
+                    <h3>🏅 Federações e Certificações</h3>
+                    <ul>
+                        <li>CBJJ - Confederação Brasileira de Jiu-Jitsu</li>
+                        <li>IBJJF - International Brazilian Jiu-Jitsu Federation</li>
+                        <li>FJJDRio - Federação de Jiu-Jitsu Desportivo do Rio</li>
+                        <li>FJJ-Rio - Federação de Jiu-Jitsu do Rio de Janeiro</li>
+                        <li>CBJJO - Confederação Brasileira de Jiu-Jitsu Olímpico</li>
+                        <li>CB-JJP - Confederação Brasileira de Jiu-Jitsu Profissional</li>
+                        <li>Diplomado em Primeiros Socorros</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="border: 2px solid var(--accent-red);">
+                    <h3>🎯 Missão e Valores</h3>
+                    <p style="margin-bottom: 15px;">Usar o jiu-jitsu como ponte para evolução pessoal, integrando técnicas terapêuticas ao ensino tradicional.</p>
+                    <p>Transformar o tatame em um local de crescimento <strong>físico, emocional e psicológico</strong>, proporcionando aos alunos uma experiência de aprendizado completa, saudável e eficaz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horários -->
+    <section id="horarios" class="bg-dark">
+        <div class="container">
+            <h2 class="section-title">Horários das Aulas</h2>
+            <p class="section-subtitle">Escolha o melhor horário para você ou seu filho</p>
+
+            <h3 style="font-size: 32px; text-align: center; color: white; margin-bottom: 30px;">👶 Crianças e Jovens</h3>
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <div class="schedule-header">
+                        <h4>KIDS Jiu-Jitsu</h4>
+                        <span class="age-badge">4-6 anos</span>
+                    </div>
+                    <p>Aulas lúdicas, focadas no desenvolvimento motor e nos primeiros passos do Jiu-Jitsu.</p>
+                    <div class="schedule-info" style="--icon: '📅';">📅 Seg, Qua e Sex</div>
+                    <div class="schedule-info" style="--icon: '⏰';">⏰ 18h20</div>
+                    <div class="schedule-info" style="--icon: '⏰';">⏰ 19h30</div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-header">
+                        <h4>Jiu-Jitsu Infantil</h4>
+                        <span class="age-badge">7-15 anos</span>
+                    </div>
+                    <p>Ensino das técnicas de Jiu-Jitsu, desenvolvendo disciplina e respeito.</p>
+                    <div class="schedule-info">📅 Seg, Qua e Sex</div>
+                    <div class="schedule-info">⏰ 10h00</div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-header">
+                        <h4>Jiu-Jitsu Jovem</h4>
+                        <span class="age-badge">7-9 anos</span>
+                    </div>
+                    <p>Aulas com foco em técnicas, defesa pessoal e introdução a competições.</p>
+                    <div class="schedule-info">📅 Seg, Qua e Sex</div>
+                    <div class="schedule-info">⏰ 19h30</div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-header">
+                        <h4>Adolescentes</h4>
+                        <span class="age-badge">10-15 anos</span>
+                    </div>
+                    <p>Aulas focadas no aprimoramento técnico e resistência.</p>
+                    <div class="schedule-info">📅 Ter, Qui e Sex</div>
+                    <div class="schedule-info">⏰ 18h20</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 32px; text-align: center; color: white; margin: 50px 0 30px;">🥋 Adultos</h3>
+            <div class="schedule-grid">
+                <div class="schedule-card" style="background: linear-gradient(135deg, rgba(128, 128, 128, 0.15) 0%, var(--bg-secondary) 100%); border-color: rgba(128, 128, 128, 0.3);">
+                    <div class="schedule-header">
+                        <h4 style="color: #c0c0c0;">Manhã Cedo</h4>
+                        <span class="age-badge" style="background: #666;">Adultos</span>
+                    </div>
+                    <p>Aperfeiçoamento técnico, resistência e preparação física.</p>
+                    <div class="schedule-info">📅 Seg, Ter e Sex</div>
+                    <div class="schedule-info">⏰ 06h00</div>
+                </div>
+
+                <div class="schedule-card" style="background: linear-gradient(135deg, rgba(128, 128, 128, 0.15) 0%, var(--bg-secondary) 100%); border-color: rgba(128, 128, 128, 0.3);">
+                    <div class="schedule-header">
+                        <h4 style="color: #c0c0c0;">Manhã</h4>
+                        <span class="age-badge" style="background: #666;">Adultos</span>
+                    </div>
+                    <p>Aulas intensivas para melhorar habilidades e resistência.</p>
+                    <div class="schedule-info">📅 Seg, Ter e Sex</div>
+                    <div class="schedule-info">⏰ 07h30</div>
+                </div>
+
+                <div class="schedule-card" style="background: linear-gradient(135deg, rgba(128, 128, 128, 0.15) 0%, var(--bg-secondary) 100%); border-color: rgba(128, 128, 128, 0.3);">
+                    <div class="schedule-header">
+                        <h4 style="color: #c0c0c0;">Noite</h4>
+                        <span class="age-badge" style="background: #666;">Adultos</span>
+                    </div>
+                    <p>Técnicas avançadas, defesa pessoal e aumento de resistência.</p>
+                    <div class="schedule-info">📅 Ter, Qui e Sex</div>
+                    <div class="schedule-info">⏰ 19h45</div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://wa.me/5522997469193?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20horários%20das%20aulas"
+                   target="_blank" class="btn btn-primary">📞 Entre em Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-book -->
+    <section id="ebook">
+        <div class="container">
+            <h2 class="section-title">📚 E-book Gratuito</h2>
+            <p class="section-subtitle">Integrando Terapias ABA e Convencionais no Jiu-Jitsu</p>
+
+            <div class="ebook-container">
+                <div class="ebook-header">
+                    <h3>Melhorando o Ensino e Desenvolvimento de Alunos com Técnicas Terapêuticas</h3>
+                    <p>por Thiago Quintanilha</p>
+                </div>
+
+                <div class="btn-group">
+                    <button onclick="toggleEbook()" class="btn btn-primary">📖 Ler E-book Completo</button>
+                    <button onclick="window.print()" class="btn" style="background: #666; color: white;">🖨️ Imprimir E-book</button>
+                </div>
+
+                <div class="ebook-content" id="ebookContent">
+                    <div style="margin-top: 40px;">
+                        <div class="ebook-section">
+                            <h4>📝 Introdução</h4>
+                            <p>Meu nome é Thiago Quintanilha, sou professor de jiu-jitsu há mais de 10 anos e atualmente sou faixa preta 3º grau. Minha trajetória começou com o Professor Gesser, em Búzios, que foi a minha base inicial no jiu-jitsu. Com ele aprendi os primeiros fundamentos, o respeito pela arte e a paixão que carrego até hoje.</p>
+                            <p>Após algum tempo, me mudei para um bairro a cerca de 20 km e fui recebido pelo Mestre Beto Kabelinho, que teve um papel fundamental na consolidação do meu jiu-jitsu. Fiquei com ele até a faixa marrom.</p>
+                            <p>Por motivos profissionais, o Mestre Beto precisou se afastar, e os alunos foram direcionados ao Professor Santiago Cimento. Foi com ele que finalizei minha formação como aluno e conquistei a faixa preta.</p>
+                            <p>Hoje, sou fundador da TQ-BJJ, minha própria academia, onde atuo há 10 anos ensinando crianças, jovens e adultos com dedicação total. Em minha jornada como educador, percebi que muitos alunos, além da parte técnica, enfrentam desafios emocionais e comportamentais que interferem diretamente no aprendizado.</p>
+                            <p><strong>Esse e-book é um reflexo dessa missão: usar o jiu-jitsu como ponte para evolução pessoal.</strong></p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>🎓 Formação e Credenciais</h4>
+                            <p>Sou federado nas maiores federações de jiu-jitsu, como a <strong>CBJJ, IBJJF, FJJDRio, FJJ-Rio, CBJJO e CB-JJP</strong>. Além disso, sou diplomado no curso de <strong>Primeiros Socorros</strong>.</p>
+                            <p>Nos últimos anos, comecei a estudar <strong>Terapia ABA (Análise Comportamental Aplicada)</strong> e terapias convencionais, com o objetivo de integrar esses conhecimentos ao meu trabalho no tatame.</p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>🧠 O que é Terapia ABA?</h4>
+                            <p>A <strong>Análise Comportamental Aplicada (ABA)</strong> é uma abordagem científica que se concentra na observação, modificação e reforço de comportamentos.</p>
+                            <p>No jiu-jitsu, a ABA ajuda a estruturar o processo de aprendizado, permitindo que os alunos melhorem suas técnicas e habilidades, ao mesmo tempo em que se tornam mais conscientes de seu comportamento no tatame.</p>
+                            <p style="background: rgba(255, 99, 71, 0.2); padding: 15px; border-left: 4px solid var(--accent-red); border-radius: 4px;">
+                                <strong>Exemplo prático:</strong> Utilizando a ABA, podemos reforçar a execução correta de técnicas, como uma finalização ou o uso de uma defesa, criando um ambiente motivador onde o aluno recebe feedback imediato sobre seu desempenho.
+                            </p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>💭 Terapia Cognitivo-Comportamental (TCC)</h4>
+                            <p>A <strong>TCC</strong> é extremamente eficaz para ajudar alunos a lidarem com questões emocionais, como o medo de falhar ou a ansiedade antes de competições.</p>
+                            <p>A TCC ensina os alunos a identificarem e reformularem pensamentos negativos, como <em>"eu não vou conseguir"</em>, substituindo-os por pensamentos mais positivos.</p>
+                            <p style="background: rgba(255, 99, 71, 0.2); padding: 15px; border-left: 4px solid var(--accent-red); border-radius: 4px;">
+                                <strong>Mindfulness no Tatame:</strong> Técnicas de mindfulness podem ser utilizadas para ajudar os alunos a se concentrarem no momento presente, melhorando o foco e o desempenho.
+                            </p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>👶 Aplicação com Crianças e Jovens</h4>
+                            <p>As crianças respondem muito bem ao <strong>reforço positivo imediato</strong>, como elogios ou recompensas, o que aumenta a probabilidade de elas continuarem a praticar.</p>
+                            <p>A ABA é especialmente útil para trabalhar <strong>comportamentos desafiadores</strong>, como distração ou resistência ao aprendizado.</p>
+                            <p>Ao estruturar aulas de forma <strong>lúdica e interativa</strong>, conseguimos manter o interesse e a motivação das crianças.</p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>🥋 Aplicação com Adultos</h4>
+                            <p>Para os adultos, a TCC é muito eficaz para lidar com questões de <strong>autoconfiança, medo de falhar e ansiedade de performance</strong>.</p>
+                            <p>A TCC permite que o aluno se concentre mais no processo de aprendizagem, em vez de se preocupar com os resultados imediatos.</p>
+                            <p>A ABA também pode ser útil ao aplicar <strong>reforços positivos</strong> para aumentar a motivação e o foco.</p>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>🏆 Casos de Sucesso</h4>
+                            <p>Muitos alunos já se beneficiaram da combinação de jiu-jitsu e terapia:</p>
+
+                            <div class="case-study green">
+                                <strong style="color: #28a745;">João - Superando a Ansiedade</strong>
+                                <p style="margin: 0;">Um aluno com ansiedade superou o medo das competições com a aplicação de técnicas de TCC e mindfulness.</p>
+                            </div>
+
+                            <div class="case-study blue">
+                                <strong style="color: #007bff;">Maria - Desenvolvimento Social</strong>
+                                <p style="margin: 0;">Uma jovem com dificuldades em interagir com os outros se desenvolveu significativamente através do reforço de comportamentos sociais.</p>
+                            </div>
+
+                            <div class="case-study purple">
+                                <strong style="color: #6c757d;">Carlos - Vencendo a Insegurança</strong>
+                                <p style="margin: 0;">Um adulto com medo de falhar superou sua insegurança com reforços positivos e TCC, aumentando sua confiança e performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="ebook-section">
+                            <h4>👨‍🏫 Orientações para Professores</h4>
+                            <p>Para os professores que desejam aplicar essas metodologias, é importante:</p>
+                            <ul style="list-style: disc; padding-left: 30px; color: var(--text-light);">
+                                <li>Observar os comportamentos dos alunos</li>
+                                <li>Entender suas necessidades emocionais</li>
+                                <li>Aplicar intervenções adequadas de forma consistente</li>
+                                <li>Criar um ambiente que valorize o progresso contínuo</li>
+                                <li>Encorajar os alunos a enfrentarem seus desafios</li>
+                            </ul>
+                            <p>Como parte do processo de ensino, é útil ter <strong>planilhas de acompanhamento</strong> para monitorar o progresso dos alunos.</p>
+                        </div>
+
+                        <div class="ebook-section" style="background: rgba(255, 99, 71, 0.2); border: 2px solid var(--accent-red);">
+                            <h4 style="color: white;">🙏 Considerações Finais</h4>
+                            <p>Agradeço a todos que contribuíram para a minha jornada e para a criação deste e-book.</p>
+                            <p>Espero que as estratégias e exemplos compartilhados aqui ajudem outros instrutores a integrar ABA e terapias convencionais ao seu ensino de jiu-jitsu.</p>
+                            <p style="font-weight: bold; font-size: 18px; color: white;">O jiu-jitsu vai além da técnica – é uma ferramenta de desenvolvimento pessoal, e acredito que, com a aplicação dessas metodologias, podemos transformar o tatame em um local de crescimento físico, emocional e psicológico.</p>
+                            <p style="text-align: right; font-style: italic; margin-top: 30px;">
+                                - Professor Thiago Quintanilha<br>
+                                Faixa Preta 3º Grau
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="bg-dark">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+
+            <div class="contact-grid">
+                <div>
+                    <h3 style="font-size: 28px; color: white; margin-bottom: 30px;">📍 Informações de Contato</h3>
+
+                    <div class="contact-info">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua Dimas Teixeira, 52<br>Jardim Esperança<br>Cabo Frio - RJ</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="icon">📱</div>
+                        <div>
+                            <h4>Telefone / WhatsApp</h4>
+                            <p>(22) 99746-9193</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="icon">⏰</div>
+                        <div>
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sexta: 6h às 21h<br>Sábado: Consulte disponibilidade</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5522997469193?text=Olá!%20Quero%20conhecer%20a%20TQ-BJJ!"
+                       target="_blank"
+                       style="display: block; background: #25d366; color: white; padding: 20px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 30px;">
+                        💬 Fale Conosco no WhatsApp
+                    </a>
+                </div>
+
+                <div class="map-container">
+                    <h3 style="font-size: 28px; color: white; margin-bottom: 30px;">🗺️ Localização</h3>
+                    <div class="map-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <p style="font-size: 18px; max-width: 300px;">
+                            <strong>Rua Dimas Teixeira, 52</strong><br>
+                            Jardim Esperança<br>
+                            Cabo Frio - RJ
+                        </p>
+                        <a href="https://maps.google.com/?q=Rua+Dimas+Teixeira+52+Jardim+Esperança+Cabo+Frio+RJ"
+                           target="_blank"
+                           class="btn btn-primary"
+                           style="margin-top: 20px; display: inline-block;">
+                            📍 Abrir no Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TQ-BJJ - Academia Thiago Quintanilha Brazilian Jiu-Jitsu</p>
+            <p>Transformando vidas através do Jiu-Jitsu</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleEbook() {
+            const content = document.getElementById('ebookContent');
+            content.classList.toggle('active');
+        }
+
+        // Smooth scroll and close mobile menu when clicking on links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#home' || targetId === '#') {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+
+                    // Close mobile menu
+                    document.getElementById('navLinks').classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
